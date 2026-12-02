@@ -22,7 +22,7 @@ const ph=(h,p,acts="")=>`<div class="ph"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}
 const btn=(t,act,cls="")=>`<button class="btn ${cls}" data-act="${act}">${t}</button>`;
 function line(series,opt={}){const W=opt.w||640,H=opt.h||220,p=34,max=opt.max||Math.max(...series.flatMap(s=>s.v))*1.15,n=series[0].v.length;const x=i=>p+i*(W-p-12)/(n-1),y=v=>H-24-v/max*(H-24-14);
  let g="";for(let k=0;k<=3;k++){const v=max*k/3;g+=`<line x1="${p}" x2="${W-12}" y1="${y(v)}" y2="${y(v)}" stroke="#efe7dc"/><text x="${p-6}" y="${y(v)+4}" font-size="10.5" fill="#8b7d6f" text-anchor="end">${opt.fmt?opt.fmt(v):Math.round(v)}</text>`}
- const labs=opt.labels||[];labs.forEach((l,i)=>{if(l)g+=`<text x="${x(i)}" y="${H-6}" font-size="10.5" fill="#8b7d6f" text-anchor="middle">${l}</text>`});
+ const labs=opt.labels||[];labs.forEach((l,i)=>{if(l)g+=`<text x="${x(i)}" y="${H-6}" font-size="10.5" fill="#8b7d6f" text-anchor="${i===0?"start":i===n-1?"end":"middle"}">${l}</text>`});
  const cols=["#4a7c5f","#3B8585","#F0734F","#8b7d6f"];
  const sv=series.map((s,j)=>{const pts=s.v.map((v,i)=>`${x(i)},${y(v)}`).join(" ");return (j===0?`<polygon points="${x(0)},${y(0)} ${pts} ${x(n-1)},${y(0)}" fill="${cols[0]}1f"/>`:"")+`<polyline points="${pts}" fill="none" stroke="${cols[j]}" stroke-width="${j?2:2.6}" ${s.dash?'stroke-dasharray="5 4"':""}/>`}).join("");
  const leg=series.length>1?`<div class="leg" style="margin-bottom:6px">${series.map((s,j)=>`<span style="--c:${cols[j]}">${s.n}</span>`).join("")}</div>`:"";
