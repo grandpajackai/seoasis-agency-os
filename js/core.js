@@ -1,6 +1,6 @@
 window.P={};const S={};
 const NAV=[
- ["",[["home","Command center","◎"]]],
+ ["",[["guide","Demo guide","▶"],["home","Command center","◎"]]],
  ["PIPELINE",[["opps","Opportunities","◆",7],["leads","Leads","●",24],["audits","Audits","✓",5],["proposals","Proposals","▤",4],["calendar","Calendar","▦"],["revenue","Revenue","$"]]],
  ["OUTREACH",[["prospects","Prospects","⌖",40],["linkedin","LinkedIn","in"],["emails","Emails","✉"],["meta","Meta ads","◐"]]],
  ["CLIENT DELIVERY",[["clients","Clients","◼",6],["portal","Client portal","◧"],["map","Collection Strategy Map","✳"],["clusters","Keyword clusters","≣"],["builder","Page builder","▣",5],["schema","Schema","{}"],["links","Internal links","⇄"],["roadmap","Roadmap","→"]]],
@@ -31,7 +31,7 @@ function toast(m){const t=document.getElementById("toast");t.textContent=m;t.cla
 function modal(h){document.getElementById("mbody").innerHTML=h;document.getElementById("modal").classList.add("on")}
 const ACT={};
 function go(id){location.hash=id}
-function render(){const id=(location.hash||"#home").slice(1);const pg=P[id]||P.home;
+function render(){const id=(location.hash||"#guide").slice(1);const pg=P[id]||P.guide;
  document.getElementById("nav").innerHTML=NAV.map(([g,items])=>(g?`<div class="grp">${g}</div>`:"")+items.map(([k,l,i,c])=>`<button class="ni ${k===id?"on":""}" data-go="${k}"><i>${i}</i>${l}${c?`<span class="ct">${c}</span>`:""}</button>`).join("")).join("");
  const grp=NAV.find(([g,it])=>it.some(x=>x[0]===id));document.getElementById("crumbs").innerHTML=`${grp&&grp[0]?grp[0].charAt(0)+grp[0].slice(1).toLowerCase()+" / ":""}<b>${(grp?grp[1].find(x=>x[0]===id)[1]:"Command center")}</b>`;
  document.getElementById("view").innerHTML=pg.r();if(pg.m)pg.m();document.getElementById("side").classList.remove("open");document.getElementById("scrim").classList.remove("on");}
