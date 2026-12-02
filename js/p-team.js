@@ -1,0 +1,1 @@
+P.home={r(){return ph("Command center","Good morning, Mike. Here's SEOasis today. Example data.")+kpis([["6","Active clients"],["80 / 90","Pages shipped this sprint"],["4 / 6","Friday reports drafted"],["1","Client blocked","Waiting on approval","dn"]])}};

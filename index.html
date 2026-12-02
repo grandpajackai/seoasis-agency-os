@@ -1,16 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEOasis Agency OS — demo</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="styles.css"></head>
+<title>SEOasis Agency OS — concept demo</title><meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="top"><div class="wrap topin"><img src="assets/logo.svg" alt="seoasis" class="logo"><span class="badge">Agency OS</span><span class="demo">Demo · example data</span></div></header>
-<main class="wrap">
-<h1>SEOasis Agency OS</h1>
-<p class="lede">A working demo of one place to run SEOasis: the agency's day, every client, each strategist's queue, and a client-facing view.</p>
-<div class="note"><b>Example data.</b> Clients, numbers and queues are made up to show how it works. SEOasis's method, team roles and case-study figures come from seoasis.io and their public job post. Real data would come from their own Search Console, GA4, Shopify and Asana.</div>
-<nav class="tabs" id="tabs"></nav>
-<div id="view"></div>
-<footer class="foot">Independent concept demo prepared by Brandon Gil. Not built by or affiliated with SEOasis. Sources: <a href="https://www.seoasis.io/">seoasis.io</a> · <a href="https://www.seoasis.io/case-studies">case studies</a> · <a href="https://jobs.gusto.com/boards/seoasis-ca433255-e63d-4b9d-9bf2-ca87a3c84c98">job post</a>.</footer>
-</main>
-<script src="app.js"></script>
+<div class="app">
+<aside class="side" id="side">
+ <div class="brand"><img src="assets/logo.svg" alt="seoasis"><span>Agency OS</span></div>
+ <nav id="nav"></nav>
+ <div class="sidefoot">Independent concept demo · example data</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+ <header class="bar"><button class="burger" id="burger" aria-label="Menu">☰</button><div class="crumbs" id="crumbs"></div><div class="barr"><span class="chip">Example data</span><span class="who"><span class="av">MS</span></span></div></header>
+ <section class="content" id="view"></section>
+ <footer class="foot">Independent concept demo prepared by Brandon Gil. Not built by, endorsed by, or affiliated with SEOasis. All clients, prospects, people and metrics are example data. SEOasis method, roles and published case-study figures are from <a href="https://www.seoasis.io/">seoasis.io</a> and their <a href="https://jobs.gusto.com/boards/seoasis-ca433255-e63d-4b9d-9bf2-ca87a3c84c98">public job post</a>. Logo © SEOasis.</footer>
+</div></div>
+<div class="modal" id="modal"><div class="mbox"><button class="x" id="mx">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="js/core.js"></script>
+<script src="js/p-visibility.js"></script>
+<script src="js/p-delivery.js"></script>
+<script src="js/p-growth.js"></script>
+<script src="js/p-team.js"></script>
+<script src="js/boot.js"></script>
 </body></html>
